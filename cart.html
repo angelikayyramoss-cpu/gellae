@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GELLAÉ | Shopping Bag & Checkout</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --burgundy: #581824;
+            --burgundy-dark: #3b0e17;
+            --cream: #faf7f2;
+            --sand: #efe8df;
+            --gold: #b89768;
+            --charcoal: #221c1d;
+            --muted: #6e6362;
+            --danger: #9c3d4d;
+            --ok: #3e6338;
+            --border: rgba(88, 24, 36, 0.14);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-sans); background: var(--cream); color: var(--charcoal); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        .announcement-bar {
+            background: var(--burgundy-dark);
+            color: #f3ece4;
+            text-align: center;
+            padding: 9px 15px;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+        .announcement-bar span { color: var(--gold); margin: 0 8px; }
+
+        header {
+            background: rgba(250, 247, 242, 0.96);
+            backdrop-filter: blur(14px);
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-family: var(--font-serif); font-size: 32px; font-weight: 700; letter-spacing: 6px; color: var(--burgundy); flex-shrink: 0; }
+
+        nav { display: flex; gap: 22px; align-items: center; font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; }
+        nav a:hover, .nav-trigger:hover { color: var(--burgundy); }
+        .nav-trigger { background: none; border: none; font: inherit; color: inherit; cursor: pointer; text-transform: uppercase; }
+
+        .bag-link { padding: 8px 16px; border: 1px solid var(--burgundy); background: var(--burgundy); color: #fffcf8; white-space: nowrap; }
+        .bag-badge { color: var(--gold); font-weight: 600; }
+
+        .page-wrap { max-width: 1160px; margin: 0 auto; padding: 48px 7% 90px; }
+
+        .page-header { margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+        .eyebrow { font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 6px; }
+        h1 { font-family: var(--font-serif); font-size: 46px; color: var(--burgundy); line-height: 1.1; }
+
+        /* Account & Age Gate Banner */
+        .gate-banner {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--burgundy);
+            padding: 18px 22px;
+            margin-bottom: 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .gate-banner.blocked { border-left-color: var(--danger); background: #fdf6f7; }
+        .gate-banner.ready { border-left-color: var(--ok); background: #f5f9f4; }
+
+        .gate-title { font-weight: 600; font-size: 13.5px; color: var(--charcoal); }
+        .gate-sub { font-size: 12.5px; color: var(--muted); }
+        .gate-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+        .btn-outline {
+            background: #fffdfb;
+            border: 1px solid var(--burgundy);
+            color: var(--burgundy);
+            padding: 10px 18px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .btn-outline:hover { background: var(--sand); }
+
+        .bag-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 32px; align-items: start; }
+
+        .select-toolbar {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .select-all-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--charcoal);
+            cursor: pointer;
+        }
+        .select-all-label input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--burgundy);
+            cursor: pointer;
+        }
+        .selected-count-note { font-size: 12px; color: var(--muted); }
+
+        .cart-list { display: flex; flex-direction: column; gap: 16px; }
+
+        .cart-item {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 24px 96px 1fr auto;
+            gap: 16px;
+            align-items: center;
+        }
+        .item-check {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--burgundy);
+            cursor: pointer;
+        }
+
+        .cart-item img { width: 96px; height: 128px; object-fit: cover; object-position: center top; background: var(--sand); }
+        .cart-item h3 { font-family: var(--font-serif); font-size: 24px; color: var(--burgundy); line-height: 1.15; }
+        .meta { font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; }
+        .variant-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+        .variant-select {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            color: #221c1d;
+            cursor: pointer;
+        }
+        .price { font-weight: 600; color: var(--charcoal); font-size: 14.5px; }
+
+        .item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .qty-box { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 30px; height: 30px; border: 1px solid var(--border); background: var(--cream); cursor: pointer; font-weight: 600; }
+        .remove-btn { background: none; border: none; color: var(--danger); font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; cursor: pointer; }
+
+        .summary-card {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            padding: 26px;
+            position: sticky;
+            top: 96px;
+        }
+        .summary-card h2 { font-family: var(--font-serif); font-size: 30px; color: var(--burgundy); margin-bottom: 16px; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 10px; color: var(--muted); }
+        .summary-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; color: var(--burgundy); border-top: 1px solid var(--border); padding-top: 14px; margin: 14px 0 18px; }
+
+        /* Customer & Address Block */
+        .address-block { margin-bottom: 16px; }
+        .address-block label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 5px;
+            margin-top: 10px;
+        }
+        .address-block label:first-child { margin-top: 0; }
+        .address-block input[type="text"],
+        .address-block input[type="tel"],
+        .address-block textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            color: #221c1d;
+            -webkit-text-fill-color: #221c1d;
+        }
+        .address-block textarea { min-height: 70px; resize: vertical; }
+        .address-block input::placeholder, .address-block textarea::placeholder { color: #9e9492; -webkit-text-fill-color: #9e9492; }
+        .eta-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+
+        /* Payment Method */
+        .payment-block { margin-bottom: 16px; }
+        .payment-label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            font-size: 12px;
+            color: var(--charcoal);
+            cursor: pointer;
+        }
+        .payment-option input[type="radio"] { accent-color: var(--burgundy); }
+        .payment-option:has(input:checked) {
+            border-color: var(--burgundy);
+            background: #fffdfb;
+            font-weight: 600;
+            box-shadow: inset 0 0 0 1px rgba(88, 24, 36, 0.12);
+        }
+
+        .payment-details-box {
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            padding: 12px 14px;
+        }
+        .pay-field { margin-bottom: 10px; }
+        .pay-field:last-child { margin-bottom: 0; }
+        .pay-field label {
+            display: block;
+            font-size: 10.5px;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .pay-field input {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            color: #221c1d;
+            -webkit-text-fill-color: #221c1d;
+        }
+        .pay-field input::placeholder { color: #9e9492; -webkit-text-fill-color: #9e9492; }
+
+        /* Age Verification Block */
+        .age-block {
+            border: 1px solid var(--border);
+            background: var(--cream);
+            padding: 12px 14px;
+            margin-bottom: 16px;
+        }
+        .age-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 11px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .age-badge {
+            font-weight: 600;
+            padding: 2px 8px;
+            border: 1px solid var(--border);
+            background: #fffdfb;
+            color: var(--charcoal);
+            letter-spacing: 0.8px;
+        }
+        .age-badge.ok { color: var(--ok); border-color: rgba(62, 99, 56, 0.35); background: #f5f9f4; }
+        .age-badge.warn { color: var(--danger); border-color: rgba(156, 61, 77, 0.35); background: #fdf6f7; }
+
+        .age-check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12.5px;
+            color: var(--charcoal);
+            cursor: pointer;
+        }
+        .age-check-row input[type="checkbox"] { accent-color: var(--burgundy); margin-top: 3px; }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--burgundy);
+            color: #fffcf8;
+            border: 1px solid var(--burgundy);
+            padding: 14px;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .checkout-btn:hover:not(:disabled) { background: var(--burgundy-dark); }
+        .checkout-btn:disabled { background: #dfd6d7; border-color: #d2c5c7; color: var(--danger); cursor: not-allowed; }
+
+        .block-reason { margin-top: 10px; font-size: 12px; color: var(--danger); min-height: 18px; }
+
+        .empty-bag {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            padding: 46px 24px;
+            text-align: center;
+        }
+        .empty-bag a { display: inline-block; margin-top: 16px; background: var(--burgundy); color: #fffcf8; padding: 12px 24px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* Account & Receipt Modals */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 17, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+        .modal-backdrop.open { display: flex; }
+        .modal-box { background: #fffdfb; border: 1px solid var(--border); max-width: 440px; width: 100%; padding: 30px; position: relative; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3); }
+        .modal-box.receipt-box { max-width: 540px; max-height: 88vh; overflow-y: auto; }
+        .modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: #fffdfb; cursor: pointer; font-size: 18px; }
+        .modal-box h3 { font-family: var(--font-serif); font-size: 30px; color: var(--burgundy); margin-bottom: 6px; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            color: #221c1d;
+            color-scheme: light;
+            -webkit-text-fill-color: #221c1d;
+            opacity: 1;
+        }
+        .field input::placeholder { color: #9e9492; -webkit-text-fill-color: #9e9492; }
+        .field input[type="date"],
+        .field input[type="date"]::-webkit-datetime-edit,
+        .field input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+        .field input[type="date"]::-webkit-datetime-edit-text,
+        .field input[type="date"]::-webkit-datetime-edit-month-field,
+        .field input[type="date"]::-webkit-datetime-edit-day-field,
+        .field input[type="date"]::-webkit-datetime-edit-year-field {
+            color: #4f4645;
+            -webkit-text-fill-color: #4f4645;
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            opacity: 1;
+        }
+        .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+        .receipt-meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; border-bottom: 1px dashed var(--border); padding-bottom: 12px; }
+        .receipt-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; border-bottom: 1px dashed var(--border); padding-bottom: 12px; }
+        .receipt-item-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+        .receipt-line { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; margin-bottom: 6px; color: var(--charcoal); }
+        .receipt-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: var(--burgundy); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 8px; }
+
+        .toast {
+            position: fixed; bottom: 28px; right: 28px; background: var(--charcoal); color: #fffcf8;
+            padding: 14px 20px; border-left: 3px solid var(--gold); font-size: 13px;
+            opacity: 0; transform: translateY(18px); transition: all 0.3s ease; z-index: 1200;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .bag-grid { grid-template-columns: 1fr; }
+            .summary-card { position: static; }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                gap: 10px 14px;
+                padding: 14px 5%;
+            }
+            .logo { font-size: 26px; letter-spacing: 4px; }
+            nav {
+                flex-wrap: wrap;
+                gap: 8px 12px;
+                font-size: 11px;
+                letter-spacing: 1.2px;
+                width: 100%;
+                justify-content: space-between;
+            }
+            .bag-link { padding: 6px 12px; }
+            h1 { font-size: 36px; }
+        }
+
+        @media (max-width: 520px) {
+            .payment-options { grid-template-columns: 1fr; }
+            .cart-item {
+                grid-template-columns: 22px 84px 1fr;
+                gap: 12px;
+                align-items: start;
+            }
+            .cart-item img { width: 84px; height: 112px; }
+            .item-actions {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                border-top: 1px solid var(--border);
+                padding-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="announcement-bar">GELLAÉ Shopping Bag <span>✦</span> Account &amp; 18+ Verification Required for Checkout</div>
+
+<header>
+    <a href="index.html" class="logo">GELLAÉ</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="mini.html">Mini</a>
+        <a href="midi.html">Midi</a>
+        <a href="long.html">Long</a>
+        <button type="button" class="nav-trigger" id="account-trigger">Account</button>
+        <a href="cart.html" class="bag-link">Bag (<span id="cart-count" class="bag-badge">0</span>)</a>
+    </nav>
+</header>
+
+<main class="page-wrap">
+    <div class="page-header">
+        <span class="eyebrow">Atelier Bag</span>
+        <h1>Shopping Bag &amp; Checkout</h1>
+    </div>
+
+    <div id="gate-banner" class="gate-banner blocked">
+        <div>
+            <div class="gate-title" id="gate-title">Sign in required</div>
+            <div class="gate-sub" id="gate-sub">You must be signed in and at least 18 years old to proceed to checkout.</div>
+        </div>
+        <div class="gate-actions">
+            <button type="button" class="btn-outline" id="open-account-btn">Sign In / Verify Age</button>
+            <button type="button" class="btn-outline" id="banner-signout-btn" style="display:none;">Sign Out</button>
+        </div>
+    </div>
+
+    <div class="bag-grid" id="bag-layout">
+        <div>
+            <div class="select-toolbar" id="select-toolbar" style="display:none;">
+                <label class="select-all-label">
+                    <input type="checkbox" id="select-all-checkbox" checked>
+                    <span>Select All Items</span>
+                </label>
+                <span class="selected-count-note" id="selected-count-note">0 selected</span>
+            </div>
+            <div class="cart-list" id="cart-items"></div>
+        </div>
+
+        <aside class="summary-card">
+            <h2>Order Summary</h2>
+            <div class="summary-row"><span>Selected Subtotal</span><span id="subtotal">₱0.00</span></div>
+            <div class="summary-row"><span>Shipping Fee</span><span id="shipping-fee-label">₱0.00</span></div>
+            <div class="summary-row"><span>Est. Arrival</span><span id="eta-summary">3–5 business days</span></div>
+            <div class="summary-total"><span>Total</span><span id="total">₱0.00</span></div>
+
+            <div class="address-block">
+                <label for="customer-fullname">Full Name</label>
+                <input type="text" id="customer-fullname" placeholder="e.g., Angelica Ramos">
+
+                <label for="contact-number">Contact Number</label>
+                <input type="tel" id="contact-number" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX">
+
+                <label for="delivery-address">Delivery Address</label>
+                <textarea id="delivery-address" placeholder="e.g., Street, Barangay, Municipality/City, Province"></textarea>
+                <div class="eta-note" id="eta-range-note">Estimated delivery: 3–5 business days after order confirmation.</div>
+            </div>
+
+            <div class="payment-block" id="payment-method-section">
+                <span class="payment-label">Payment Method</span>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="GCash" checked>
+                        <span>GCash</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Maya">
+                        <span>Maya</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Cash on Delivery">
+                        <span>Cash on Delivery</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Bank Transfer">
+                        <span>Bank Transfer</span>
+                    </label>
+                </div>
+
+                <div id="payment-details-box" class="payment-details-box">
+                    <div class="pay-field" id="wallet-fields">
+                        <label for="pay-mobile" id="pay-mobile-label">GCash Mobile Number</label>
+                        <input type="tel" id="pay-mobile" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX">
+                    </div>
+                    <div class="pay-field" id="bank-fields" style="display:none;">
+                        <label for="pay-bank">Bank Name</label>
+                        <input type="text" id="pay-bank" placeholder="e.g., BPI, BDO, UnionBank">
+                        <label for="pay-account-no" style="margin-top:8px;">Account Number</label>
+                        <input type="text" id="pay-account-no" inputmode="numeric" placeholder="Enter account number">
+                    </div>
+                    <div class="pay-field" id="holder-field">
+                        <label for="pay-holder">Account Holder Name</label>
+                        <input type="text" id="pay-holder" placeholder="Name on account">
+                    </div>
+                </div>
+            </div>
+
+            <div class="age-block" id="age-verification-section">
+                <div class="age-block-header">
+                    <span>Age Requirement (18+)</span>
+                    <span class="age-badge warn" id="age-status-badge">Unverified</span>
+                </div>
+                <label class="age-check-row">
+                    <input type="checkbox" id="confirm-18-checkbox">
+                    <span>I confirm that I am signed in to my GELLAÉ account and am 18 years or older.</span>
+                </label>
+            </div>
+
+            <button type="button" class="checkout-btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+            <div class="block-reason" id="block-reason"></div>
+        </aside>
+    </div>
+</main>
+
+<!-- Account & Birthdate Modal -->
+<div id="account-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <button type="button" class="modal-close" id="account-close" aria-label="Close">×</button>
+        <span class="eyebrow">Member Verification</span>
+        <h3>Client Sign In</h3>
+        <p class="gate-sub" style="margin-bottom:16px;">Checkout requires a signed-in account and age 18+.</p>
+
+        <form id="account-form">
+            <div class="field">
+                <label for="acc-name">Full Name</label>
+                <input type="text" id="acc-name" required placeholder="e.g., Angelica Ramos">
+            </div>
+            <div class="field">
+                <label for="acc-email">Email Address</label>
+                <input type="email" id="acc-email" required placeholder="you@example.com">
+            </div>
+            <div class="field">
+                <label for="acc-birthdate">Date of Birth (18+ required)</label>
+                <input type="date" id="acc-birthdate" required>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="checkout-btn">Save Account</button>
+                <button type="button" class="btn-outline" id="signout-btn">Sign Out</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Receipt Modal -->
+<div id="receipt-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box receipt-box">
+        <button type="button" class="modal-close" id="receipt-close" aria-label="Close receipt">×</button>
+        <span class="eyebrow">Order Confirmation</span>
+        <h3>GELLAÉ Receipt</h3>
+        <div class="receipt-meta" id="receipt-meta"></div>
+        <div class="receipt-items" id="receipt-items"></div>
+        <div class="receipt-line"><span>Full Name</span><span id="receipt-customer"></span></div>
+        <div class="receipt-line"><span>Contact Number</span><span id="receipt-phone"></span></div>
+        <div class="receipt-line"><span>Delivery Address</span><span id="receipt-address" style="text-align:right; max-width:62%;"></span></div>
+        <div class="receipt-line"><span>Payment Method</span><span id="receipt-payment"></span></div>
+        <div class="receipt-line"><span>Estimated Arrival</span><span id="receipt-eta"></span></div>
+        <div class="receipt-line"><span>Subtotal</span><span id="receipt-subtotal"></span></div>
+        <div class="receipt-line"><span>Shipping Fee</span><span id="receipt-shipping"></span></div>
+        <div class="receipt-total"><span>Total Paid</span><span id="receipt-total"></span></div>
+        <div class="modal-actions">
+            <button type="button" class="checkout-btn" id="receipt-done-btn">Done</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    const CART_KEY = "gellaeCart";
+    const USER_KEY = "gellaeUser";
+    const ADDR_KEY = "gellaeAddress";
+    const PHONE_KEY = "gellaeContactNumber";
+    const NAME_KEY = "gellaeCustomerName";
+    const SHIPPING_FEE = 150;
+
+    const COLOR_OPTIONS = ["Burgundy", "Ivory", "Champagne", "Obsidian", "Blush"];
+    const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL"];
+
+    let selectedIndices = new Set();
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    function getUser() {
+        return JSON.parse(localStorage.getItem(USER_KEY)) || null;
+    }
+
+    function getAddress() {
+        return localStorage.getItem(ADDR_KEY) || "";
+    }
+
+    function getContactNumber() {
+        return localStorage.getItem(PHONE_KEY) || "";
+    }
+
+    function getCustomerName() {
+        const saved = localStorage.getItem(NAME_KEY);
+        if (saved && saved.trim()) return saved;
+        const user = getUser();
+        return user?.name || "";
+    }
+
+    function normalizeImagePath(image) {
+        if (!image) return "dresses/MINI01 (Rosette Tie Corset).jpg";
+        const trimmed = String(image).trim().replace(/^\/+/, "");
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        if (trimmed.startsWith("dresses/")) return trimmed;
+        return `dresses/${trimmed}`;
+    }
+
+    function makeFallbackSvg(name) {
+        const label = encodeURIComponent((name || "GELLAÉ").slice(0, 24));
+        return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320"><rect width="100%" height="100%" fill="%23efe8df"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23581824" font-family="Georgia,serif" font-size="18">${label}</text></svg>`;
+    }
+
+    function getSelectedPaymentMethod() {
+        const checked = document.querySelector('input[name="paymentMethod"]:checked');
+        return checked ? checked.value : "";
+    }
+
+    function formatDateShort(dateObj) {
+        return dateObj.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function getEstimatedArrivalText() {
+        const now = new Date();
+        const minEta = new Date(now);
+        const maxEta = new Date(now);
+        minEta.setDate(now.getDate() + 3);
+        maxEta.setDate(now.getDate() + 5);
+        return `${formatDateShort(minEta)} – ${formatDateShort(maxEta)} (3–5 business days)`;
+    }
+
+    function syncSelectedIndices(cartLength) {
+        if (selectedIndices.size === 0 && cartLength > 0) {
+            for (let i = 0; i < cartLength; i++) selectedIndices.add(i);
+            return;
+        }
+        selectedIndices = new Set([...selectedIndices].filter(i => i >= 0 && i < cartLength));
+    }
+
+    function getSelectedItems(cart) {
+        return cart.filter((_, idx) => selectedIndices.has(idx));
+    }
+
+    function syncPaymentFields() {
+        const method = getSelectedPaymentMethod();
+        const box = document.getElementById("payment-details-box");
+        const walletFields = document.getElementById("wallet-fields");
+        const bankFields = document.getElementById("bank-fields");
+        const holderField = document.getElementById("holder-field");
+        const mobileLabel = document.getElementById("pay-mobile-label");
+
+        if (method === "Cash on Delivery") {
+            box.style.display = "none";
+            return;
+        }
+
+        box.style.display = "";
+        holderField.style.display = "";
+
+        if (method === "Bank Transfer") {
+            walletFields.style.display = "none";
+            bankFields.style.display = "";
+        } else {
+            bankFields.style.display = "none";
+            walletFields.style.display = "";
+            mobileLabel.textContent = `${method} Mobile Number`;
+        }
+    }
+
+    function hasValidPaymentDetails() {
+        const method = getSelectedPaymentMethod();
+        const holder = document.getElementById("pay-holder").value.trim();
+
+        if (method === "Cash on Delivery") return true;
+        if (!holder) return false;
+
+        if (method === "Bank Transfer") {
+            const bank = document.getElementById("pay-bank").value.trim();
+            const acct = document.getElementById("pay-account-no").value.trim();
+            return Boolean(bank && acct.length >= 6);
+        }
+
+        const mobile = document.getElementById("pay-mobile").value.replace(/\D/g, "");
+        return /^09\d{9}$/.test(mobile);
+    }
+
+    function calculateAge(birthdateStr) {
+        if (!birthdateStr) return null;
+        const parts = birthdateStr.split("-");
+        if (parts.length !== 3) return null;
+        const year = Number(parts[0]);
+        const month = Number(parts[1]);
+        const day = Number(parts[2]);
+        if (!year || year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+        const dob = new Date(year, month - 1, day);
+        if (Number.isNaN(dob.getTime())) return null;
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+        return age;
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t.timer);
+        t.timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function updateBagBadge() {
+        const count = getCart().reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById("cart-count").textContent = count;
+    }
+
+    function evaluateCheckoutEligibility() {
+        syncPaymentFields();
+
+        const cart = getCart();
+        syncSelectedIndices(cart.length);
+        const selectedItems = getSelectedItems(cart);
+
+        const user = getUser();
+        const fullName = document.getElementById("customer-fullname").value.trim();
+        const phone = document.getElementById("contact-number").value.replace(/\D/g, "");
+        const address = document.getElementById("delivery-address").value.trim();
+        const checked18 = document.getElementById("confirm-18-checkbox").checked;
+        const paymentMethod = getSelectedPaymentMethod();
+        const paymentValid = hasValidPaymentDetails();
+
+        const banner = document.getElementById("gate-banner");
+        const title = document.getElementById("gate-title");
+        const sub = document.getElementById("gate-sub");
+        const btn = document.getElementById("checkout-btn");
+        const reason = document.getElementById("block-reason");
+        const accTrigger = document.getElementById("account-trigger");
+        const openAccountBtn = document.getElementById("open-account-btn");
+        const bannerSignoutBtn = document.getElementById("banner-signout-btn");
+        const ageBadge = document.getElementById("age-status-badge");
+
+        const isSignedIn = Boolean(user && user.name && user.email);
+
+        if (!isSignedIn) {
+            banner.style.display = "";
+            accTrigger.textContent = "Account";
+            openAccountBtn.style.display = "";
+            bannerSignoutBtn.style.display = "none";
+            ageBadge.textContent = "Sign In Required";
+            ageBadge.className = "age-badge warn";
+            banner.className = "gate-banner blocked";
+            title.textContent = "Checkout locked — Account sign-in required";
+            sub.textContent = "Please sign in with your account and birthdate (18+) to checkout.";
+            btn.disabled = true;
+            reason.textContent = "Sign in first to unlock checkout.";
+            return false;
+        }
+
+        banner.style.display = "none";
+        openAccountBtn.style.display = "none";
+        bannerSignoutBtn.style.display = "";
+        accTrigger.textContent = `Hi, ${user.name.split(" ")[0]}`;
+
+        const age = calculateAge(user.birthdate);
+
+        if (age === null || age < 18) {
+            ageBadge.textContent = age === null ? "No DOB" : `Age ${age} (Under 18)`;
+            ageBadge.className = "age-badge warn";
+            banner.className = "gate-banner blocked";
+            title.textContent = "Checkout locked — Must be 18 or older";
+            sub.textContent = age === null
+                ? "No valid birthdate found on your account."
+                : `Signed in as ${user.name} (Age ${age}). Orders require age 18+.`;
+            btn.disabled = true;
+            reason.textContent = "Accounts under 18 cannot complete checkout.";
+            return false;
+        }
+
+        ageBadge.textContent = `Age ${age} · 18+`;
+        ageBadge.className = "age-badge ok";
+
+        if (!cart.length) {
+            btn.disabled = true;
+            reason.textContent = "";
+            return false;
+        }
+
+        if (!selectedItems.length) {
+            btn.disabled = true;
+            reason.textContent = "Select at least one item in your bag to checkout.";
+            return false;
+        }
+
+        if (!fullName || fullName.length < 2) {
+            btn.disabled = true;
+            reason.textContent = "Enter your full name to continue.";
+            return false;
+        }
+
+        if (!/^09\d{9}$/.test(phone)) {
+            btn.disabled = true;
+            reason.textContent = "Enter a valid 11-digit contact number (09XXXXXXXXX).";
+            return false;
+        }
+
+        if (!address || address.length < 6) {
+            btn.disabled = true;
+            reason.textContent = "Enter your delivery address to continue.";
+            return false;
+        }
+
+        if (!paymentValid) {
+            btn.disabled = true;
+            reason.textContent = paymentMethod === "Bank Transfer"
+                ? "Enter bank name, account number, and account holder name."
+                : `Enter a valid 11-digit ${paymentMethod} mobile number (09XXXXXXXXX) and account holder name.`;
+            return false;
+        }
+
+        if (!checked18) {
+            btn.disabled = true;
+            reason.textContent = "Confirm the 18+ checkbox to continue.";
+            return false;
+        }
+
+        btn.disabled = false;
+        reason.textContent = "";
+        return true;
+    }
+
+    function updateSummaryTotals(cart) {
+        const selectedItems = getSelectedItems(cart);
+        const subtotal = selectedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const shipping = selectedItems.length ? SHIPPING_FEE : 0;
+
+        document.getElementById("subtotal").textContent = `₱${subtotal.toFixed(2)}`;
+        document.getElementById("shipping-fee-label").textContent = `₱${shipping.toFixed(2)}`;
+        document.getElementById("total").textContent = `₱${(subtotal + shipping).toFixed(2)}`;
+
+        const selectAll = document.getElementById("select-all-checkbox");
+        const countNote = document.getElementById("selected-count-note");
+        if (selectAll && countNote) {
+            selectAll.checked = cart.length > 0 && selectedIndices.size === cart.length;
+            countNote.textContent = `${selectedIndices.size} of ${cart.length} selected`;
+        }
+    }
+
+    function buildOptions(options, currentValue) {
+        const list = options.includes(currentValue) ? options : [currentValue, ...options];
+        return list.map(opt => `<option value="${opt}" ${opt === currentValue ? "selected" : ""}>${opt}</option>`).join("");
+    }
+
+    function renderCart() {
+        const cart = getCart();
+        syncSelectedIndices(cart.length);
+
+        const list = document.getElementById("cart-items");
+        const toolbar = document.getElementById("select-toolbar");
+
+        updateBagBadge();
+
+        if (!cart.length) {
+            toolbar.style.display = "none";
+            list.innerHTML = `
+                <div class="empty-bag">
+                    <h3>Your shopping bag is empty</h3>
+                    <p class="gate-sub">Explore our Mini, Midi, or Long collections to add pieces.</p>
+                    <a href="mini.html">Browse Collections</a>
+                </div>
+            `;
+            updateSummaryTotals([]);
+            evaluateCheckoutEligibility();
+            return;
+        }
+
+        toolbar.style.display = "flex";
+        list.innerHTML = cart.map((item, idx) => {
+            const currentColor = item.color || "Burgundy";
+            const currentSize = item.size || "M";
+            const imgSrc = normalizeImagePath(item.image);
+            const fallback = makeFallbackSvg(item.name);
+            return `
+                <div class="cart-item">
+                    <input type="checkbox" class="item-check" data-idx="${idx}" ${selectedIndices.has(idx) ? "checked" : ""} aria-label="Select ${item.name}">
+                    <img src="${imgSrc}" alt="${item.name}" onerror="this.onerror=null;this.src='${fallback}';">
+                    <div>
+                        <h3>${item.name}</h3>
+                        <div class="meta">${item.id || "GELLAÉ"} · Color: ${currentColor} · Size: ${currentSize}</div>
+                        <div class="variant-controls">
+                            <select class="variant-select" data-variant="color" data-idx="${idx}" aria-label="Change color">
+                                ${buildOptions(COLOR_OPTIONS, currentColor)}
+                            </select>
+                            <select class="variant-select" data-variant="size" data-idx="${idx}" aria-label="Change size">
+                                ${buildOptions(SIZE_OPTIONS, currentSize)}
+                            </select>
+                        </div>
+                        <div class="price">₱${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                    <div class="item-actions">
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn" data-action="dec" data-idx="${idx}">−</button>
+                            <span>${item.quantity}</span>
+                            <button type="button" class="qty-btn" data-action="inc" data-idx="${idx}">+</button>
+                        </div>
+                        <button type="button" class="remove-btn" data-action="remove" data-idx="${idx}">Remove</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        list.querySelectorAll(".item-check").forEach(chk => {
+            chk.addEventListener("change", () => {
+                const idx = Number(chk.dataset.idx);
+                if (chk.checked) selectedIndices.add(idx);
+                else selectedIndices.delete(idx);
+                updateSummaryTotals(getCart());
+                evaluateCheckoutEligibility();
+            });
+        });
+
+        list.querySelectorAll(".variant-select").forEach(sel => {
+            sel.addEventListener("change", () => {
+                const idx = Number(sel.dataset.idx);
+                const field = sel.dataset.variant;
+                const updated = getCart();
+                if (!updated[idx]) return;
+                updated[idx][field] = sel.value;
+                saveCart(updated);
+                renderCart();
+                showToast(`Updated ${field} to ${sel.value}`);
+            });
+        });
+
+        list.querySelectorAll("[data-action]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const idx = Number(btn.dataset.idx);
+                const updated = getCart();
+                const action = btn.dataset.action;
+                if (action === "inc") updated[idx].quantity++;
+                if (action === "dec") {
+                    updated[idx].quantity--;
+                    if (updated[idx].quantity <= 0) {
+                        updated.splice(idx, 1);
+                        selectedIndices.delete(idx);
+                    }
+                }
+                if (action === "remove") {
+                    updated.splice(idx, 1);
+                    selectedIndices.delete(idx);
+                }
+                saveCart(updated);
+                renderCart();
+            });
+        });
+
+        updateSummaryTotals(cart);
+        evaluateCheckoutEligibility();
+    }
+
+    function openReceiptModal(order) {
+        const modal = document.getElementById("receipt-modal");
+        document.getElementById("receipt-meta").textContent = `Order #${order.id} · Placed ${order.placedAt}`;
+        document.getElementById("receipt-items").innerHTML = order.items.map(i => `
+            <div class="receipt-item-row">
+                <span>${i.name} (${i.color || "Burgundy"}, ${i.size || "M"}) × ${i.quantity}</span>
+                <span>₱${(i.price * i.quantity).toFixed(2)}</span>
+            </div>
+        `).join("");
+        document.getElementById("receipt-customer").textContent = `${order.customerName} (${order.customerEmail})`;
+        document.getElementById("receipt-phone").textContent = order.contactNumber;
+        document.getElementById("receipt-address").textContent = order.address;
+        document.getElementById("receipt-payment").textContent = order.paymentSummary;
+        document.getElementById("receipt-eta").textContent = order.eta;
+        document.getElementById("receipt-subtotal").textContent = `₱${order.subtotal.toFixed(2)}`;
+        document.getElementById("receipt-shipping").textContent = `₱${order.shippingFee.toFixed(2)}`;
+        document.getElementById("receipt-total").textContent = `₱${order.total.toFixed(2)}`;
+        modal.classList.add("open");
+    }
+
+    function signOutUser() {
+        localStorage.removeItem(USER_KEY);
+        document.getElementById("confirm-18-checkbox").checked = false;
+        document.getElementById("account-modal").classList.remove("open");
+        showToast("Signed out");
+        evaluateCheckoutEligibility();
+    }
+
+    document.getElementById("select-all-checkbox").addEventListener("change", e => {
+        const cart = getCart();
+        selectedIndices.clear();
+        if (e.target.checked) {
+            for (let i = 0; i < cart.length; i++) selectedIndices.add(i);
+        }
+        renderCart();
+    });
+
+    const fullNameInput = document.getElementById("customer-fullname");
+    fullNameInput.value = getCustomerName();
+    fullNameInput.addEventListener("input", () => {
+        localStorage.setItem(NAME_KEY, fullNameInput.value);
+        evaluateCheckoutEligibility();
+    });
+
+    const phoneInput = document.getElementById("contact-number");
+    phoneInput.value = getContactNumber();
+    phoneInput.addEventListener("input", () => {
+        localStorage.setItem(PHONE_KEY, phoneInput.value);
+        evaluateCheckoutEligibility();
+    });
+
+    const addressInput = document.getElementById("delivery-address");
+    addressInput.value = getAddress();
+    addressInput.addEventListener("input", () => {
+        localStorage.setItem(ADDR_KEY, addressInput.value);
+        evaluateCheckoutEligibility();
+    });
+
+    const accModal = document.getElementById("account-modal");
+    function openAccountModal() {
+        const user = getUser();
+        document.getElementById("acc-name").value = user?.name || "";
+        document.getElementById("acc-email").value = user?.email || "";
+        document.getElementById("acc-birthdate").value = user?.birthdate || "";
+        accModal.classList.add("open");
+    }
+
+    document.getElementById("account-trigger").addEventListener("click", openAccountModal);
+    document.getElementById("open-account-btn").addEventListener("click", openAccountModal);
+    document.getElementById("banner-signout-btn").addEventListener("click", signOutUser);
+    document.getElementById("account-close").addEventListener("click", () => accModal.classList.remove("open"));
+    accModal.addEventListener("click", e => { if (e.target === accModal) accModal.classList.remove("open"); });
+
+    const receiptModal = document.getElementById("receipt-modal");
+    document.getElementById("receipt-close").addEventListener("click", () => receiptModal.classList.remove("open"));
+    document.getElementById("receipt-done-btn").addEventListener("click", () => receiptModal.classList.remove("open"));
+    receiptModal.addEventListener("click", e => { if (e.target === receiptModal) receiptModal.classList.remove("open"); });
+
+    document.getElementById("account-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("acc-name").value.trim();
+        const email = document.getElementById("acc-email").value.trim();
+        const birthdate = document.getElementById("acc-birthdate").value;
+        if (!name || !email || !birthdate) return;
+
+        localStorage.setItem(USER_KEY, JSON.stringify({ name, email, birthdate }));
+        if (!fullNameInput.value.trim()) {
+            fullNameInput.value = name;
+            localStorage.setItem(NAME_KEY, name);
+        }
+        accModal.classList.remove("open");
+
+        const age = calculateAge(birthdate);
+        if (age === null || age < 18) {
+            showToast("Account saved, but checkout requires a valid 18+ birthdate.");
+        } else {
+            showToast(`✦ Signed in as ${name} (18+ verified)`);
+        }
+        evaluateCheckoutEligibility();
+    });
+
+    document.getElementById("signout-btn").addEventListener("click", signOutUser);
+
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+        radio.addEventListener("change", evaluateCheckoutEligibility);
+    });
+
+    ["pay-mobile", "pay-bank", "pay-account-no", "pay-holder"].forEach(id => {
+        document.getElementById(id).addEventListener("input", evaluateCheckoutEligibility);
+    });
+
+    document.getElementById("confirm-18-checkbox").addEventListener("change", evaluateCheckoutEligibility);
+
+    document.getElementById("checkout-btn").addEventListener("click", () => {
+        if (!evaluateCheckoutEligibility()) {
+            showToast("Checkout blocked: select items, sign in (18+), name, contact number, address, and payment.");
+            return;
+        }
+        const user = getUser();
+        const cart = getCart();
+        const checkedItems = getSelectedItems(cart);
+        const remainingItems = cart.filter((_, idx) => !selectedIndices.has(idx));
+
+        const customerName = document.getElementById("customer-fullname").value.trim();
+        const contactNumber = document.getElementById("contact-number").value.replace(/\D/g, "");
+        const address = document.getElementById("delivery-address").value.trim();
+        const paymentMethod = getSelectedPaymentMethod();
+        const holder = document.getElementById("pay-holder").value.trim();
+        const mobile = document.getElementById("pay-mobile").value.replace(/\D/g, "");
+        const bank = document.getElementById("pay-bank").value.trim();
+        const acct = document.getElementById("pay-account-no").value.trim();
+
+        let paymentSummary = paymentMethod;
+        if (paymentMethod === "Bank Transfer") {
+            paymentSummary = `Bank Transfer (${bank} · ${acct} · ${holder})`;
+        } else if (paymentMethod === "GCash" || paymentMethod === "Maya") {
+            paymentSummary = `${paymentMethod} (${mobile} · ${holder})`;
+        }
+
+        const subtotal = checkedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const order = {
+            id: `GLL-${Date.now().toString().slice(-6)}`,
+            placedAt: new Date().toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }),
+            items: checkedItems,
+            customerName,
+            customerEmail: user.email,
+            contactNumber,
+            address,
+            paymentSummary,
+            eta: getEstimatedArrivalText(),
+            subtotal,
+            shippingFee: SHIPPING_FEE,
+            total: subtotal + SHIPPING_FEE
+        };
+
+        selectedIndices.clear();
+        saveCart(remainingItems);
+        document.getElementById("confirm-18-checkbox").checked = false;
+        renderCart();
+        openReceiptModal(order);
+        showToast(`✦ Order ${order.id} placed for ${customerName}`);
+    });
+
+    renderCart();
+</script>
+</body>
+</html>

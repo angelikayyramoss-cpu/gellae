@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GELLAÉ | Silhouettes for memorable moments</title>
+
+    <!-- Editorial Luxury Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --burgundy: #581824;
+            --burgundy-dark: #3b0e17;
+            --cream: #faf7f2;
+            --sand: #efe8df;
+            --gold: #b89768;
+            --charcoal: #221c1d;
+            --muted: #6e6362;
+            --unavailable: #9c3d4d;
+            --border: rgba(88, 24, 36, 0.14);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+            --fs-hero-h1: 54px;
+            --fs-section-h2: 40px;
+            --fs-card-h3: 24px;
+            --fs-modal-h3: 30px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .announcement-bar {
+            background: var(--burgundy-dark);
+            color: #f3ece4;
+            text-align: center;
+            padding: 9px 15px;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .announcement-bar span { color: var(--gold); margin: 0 8px; }
+
+        header {
+            background: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: var(--burgundy);
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        nav > a,
+        .nav-trigger {
+            position: relative;
+            padding: 4px 0;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+            color: inherit;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        nav > a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: var(--burgundy);
+            transition: width 0.3s ease;
+        }
+
+        nav > a:hover::after { width: 100%; }
+        nav a:hover, .nav-trigger:hover { color: var(--burgundy); }
+
+        .dropdown { position: relative; padding: 6px 0; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            position: absolute;
+            top: 100%;
+            left: -20px;
+            background: #fffdfb;
+            min-width: 265px;
+            padding: 12px 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(34, 28, 29, 0.08);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 22px;
+            font-size: 11.5px;
+            letter-spacing: 1.5px;
+            color: var(--charcoal);
+            transition: background 0.2s, padding-left 0.2s;
+        }
+
+        .dropdown-menu a span { font-size: 10px; color: var(--gold); font-weight: 600; }
+        .dropdown-menu a:hover { background: var(--sand); color: var(--burgundy); padding-left: 26px; }
+
+        .bag-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px !important;
+            border: 1px solid var(--border);
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .bag-link::after { display: none; }
+        .bag-link:hover { border-color: var(--burgundy); background: var(--burgundy); color: white !important; }
+        .bag-badge { font-weight: 600; color: var(--gold); }
+
+        .hero {
+            position: relative;
+            min-height: 76vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 7%;
+            background:
+                radial-gradient(circle at 78% 28%, rgba(184, 151, 104, 0.2), transparent 46%),
+                linear-gradient(108deg, rgba(38, 12, 18, 0.92) 0%, rgba(88, 24, 36, 0.82) 55%, rgba(44, 24, 28, 0.88) 100%);
+            color: #fffcf8;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 22px;
+            border: 1px solid rgba(255, 252, 248, 0.18);
+            pointer-events: none;
+        }
+
+        .hero-inner { max-width: 700px; position: relative; z-index: 2; animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hero-eyebrow { font-size: 11px; letter-spacing: 3.8px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; display: block; }
+        .hero h1 { font-family: var(--font-serif); font-size: var(--fs-hero-h1); font-weight: 700; line-height: 1.06; letter-spacing: 2px; margin-bottom: 20px; }
+        .hero p { font-size: 15.5px; color: #efe5da; font-weight: 300; max-width: 560px; margin-bottom: 34px; }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--burgundy-dark);
+            border: 1px solid var(--gold);
+            padding: 14px 28px;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover { background: #fffcf8; border-color: #fffcf8; }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fffcf8;
+            border: 1px solid rgba(255, 252, 248, 0.45);
+            padding: 14px 26px;
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+        .section-block { padding: 84px 7%; text-align: center; }
+        .section-block.sand-bg { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .section-header { margin-bottom: 46px; }
+        .section-label { color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .section-header h2 { font-family: var(--font-serif); color: var(--burgundy); font-size: var(--fs-section-h2); font-weight: 700; line-height: 1.15; }
+        .section-subtitle { font-size: 14px; color: var(--muted); max-width: 600px; margin: 10px auto 0; }
+
+        .collections-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+        .collection-card {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--burgundy);
+            padding: 32px 28px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .collection-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(34, 28, 29, 0.08); }
+        .collection-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .collection-tag { background: var(--sand); color: var(--burgundy); border: 1px solid var(--border); padding: 4px 10px; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        .count-tag { font-size: 10.5px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+        .collection-card h3 { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--burgundy); margin-bottom: 10px; line-height: 1.2; }
+        .collection-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 24px; flex-grow: 1; }
+
+        .card-link-btn {
+            display: inline-block;
+            text-align: center;
+            background: var(--burgundy);
+            color: white;
+            border: 1px solid var(--burgundy);
+            padding: 12px 18px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .card-link-btn:hover { background: white; color: var(--burgundy); }
+
+        .search-section-wrap { max-width: 780px; margin: 0 auto 24px; position: relative; }
+        .search-bar-wrap { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+        .search-input {
+            flex: 1;
+            min-width: 260px;
+            border: 1px solid var(--border);
+            background: #fffdfb;
+            padding: 12px 18px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            color: var(--charcoal);
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .search-input:focus { border-color: var(--burgundy); }
+
+        .go-btn {
+            background: var(--burgundy);
+            color: white;
+            border: 1px solid var(--burgundy);
+            padding: 12px 22px;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .go-btn:hover { background: white; color: var(--burgundy); }
+
+        .search-results-dropdown {
+            display: none;
+            margin-top: 8px;
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 36px rgba(34, 28, 29, 0.1);
+            text-align: left;
+            max-height: 290px;
+            overflow-y: auto;
+        }
+
+        .search-results-dropdown.open { display: block; }
+
+        .search-match-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            border-bottom: 1px solid rgba(88, 24, 36, 0.08);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .search-match-item:last-child { border-bottom: none; }
+        .search-match-item:hover { background: var(--sand); }
+        .match-main { font-size: 13px; font-weight: 500; color: var(--charcoal); }
+        .match-code { color: var(--burgundy); font-weight: 600; margin-right: 6px; }
+        .match-dest { font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+
+        .category-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+
+        .category-pill {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            color: var(--charcoal);
+            padding: 10px 24px;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .category-pill:hover { background: var(--burgundy); border-color: var(--burgundy); color: white; }
+
+        .result-meta { font-size: 11.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 34px; }
+        .product-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+        .product-card {
+            background: #fffdfb;
+            text-align: left;
+            border: 1px solid var(--border);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(34, 28, 29, 0.08); }
+
+        .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 540px;
+            padding: 0;
+            overflow: hidden;
+            background: #f4eee6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(88, 24, 36, 0.08);
+        }
+
+        .product-code {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 253, 251, 0.96);
+            color: var(--burgundy);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            padding: 4px 10px;
+            border: 1px solid var(--border);
+            z-index: 3;
+        }
+
+        .product-style-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(34, 28, 29, 0.85);
+            color: var(--gold);
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            z-index: 3;
+        }
+
+        .product-image { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .product-card:hover .product-image { transform: scale(1.04); }
+
+        .product-info { padding: 22px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-info h3 { font-family: var(--font-serif); font-size: var(--fs-card-h3); font-weight: 700; color: var(--charcoal); margin-bottom: 6px; line-height: 1.2; }
+        .product-description { font-size: 13px; color: var(--muted); font-weight: 300; margin-bottom: 14px; }
+        .price-stock-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-top: 10px; border-top: 1px solid rgba(88, 24, 36, 0.08); }
+        .product-price { color: var(--burgundy); font-weight: 600; font-size: 15.5px; }
+        .stock-status { font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #4f6d47; }
+
+        .add-to-cart {
+            margin-top: auto;
+            width: 100%;
+            background: var(--burgundy);
+            color: white;
+            padding: 13px;
+            border: 1px solid var(--burgundy);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover { background: white; color: var(--burgundy); }
+
+        footer { background: #1d1718; color: #f3ece4; padding: 65px 7% 32px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 44px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .footer-brand h2 { font-family: var(--font-serif); font-size: 32px; letter-spacing: 5px; color: #fffcf8; margin-bottom: 12px; }
+        .footer-brand p { color: #a89b97; font-size: 13.5px; max-width: 340px; }
+        .footer-col h4 { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; font-size: 13px; color: #c6b9b4; }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom { padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; color: #8c7f7b; }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 14, 17, 0.72);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: #fffdfb;
+            border: 1px solid var(--border);
+            max-width: 720px;
+            width: 100%;
+            max-height: 86vh;
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-box.single-col { max-width: 440px; grid-template-columns: 1fr; padding: 32px 28px; text-align: left; }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #fffdfb;
+            color: var(--charcoal);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        .modal-close:hover { background: var(--burgundy); color: white; }
+
+        .modal-img-area { background: #f4eee6; padding: 0; height: 460px; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .modal-img-area img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center top; }
+        .modal-details { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; text-align: left; overflow-y: auto; }
+        .modal-code { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; display: block; }
+        .modal-details h3, .modal-box.single-col h3 { font-family: var(--font-serif); font-size: var(--fs-modal-h3); font-weight: 700; color: var(--burgundy); line-height: 1.15; margin-bottom: 8px; }
+        .modal-price { font-size: 18px; font-weight: 600; color: var(--charcoal); margin-bottom: 10px; }
+        .modal-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+        .variant-block { margin-bottom: 16px; }
+        .variant-label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--burgundy); margin-bottom: 8px; }
+        .variant-options { display: flex; gap: 8px; flex-wrap: wrap; }
+        .variant-chip { background: white; border: 1px solid var(--border); color: var(--charcoal); padding: 6px 12px; font-family: var(--font-sans); font-size: 11.5px; cursor: pointer; transition: all 0.2s ease; }
+        .variant-chip:hover { border-color: var(--burgundy); }
+        .variant-chip.selected { background: var(--burgundy); border-color: var(--burgundy); color: #fffcf8; font-weight: 600; }
+
+        .form-field { margin-bottom: 14px; }
+        .form-field label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+        .form-field input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            color: var(--charcoal);
+            color-scheme: light;
+            outline: none;
+        }
+        .form-field input:focus { border-color: var(--burgundy); background: white; }
+
+        .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+
+        .modal-secondary-btn {
+            background: transparent;
+            border: 1px solid var(--burgundy);
+            color: var(--burgundy);
+            padding: 12px;
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .modal-secondary-btn:hover { background: var(--sand); }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--charcoal);
+            color: #fffcf8;
+            padding: 16px 24px;
+            border-left: 3px solid var(--gold);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            font-size: 13px;
+            z-index: 1200;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        @media (max-width: 900px) {
+            :root { --fs-hero-h1: 46px; --fs-section-h2: 34px; }
+            .collections-grid, .product-container, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal-box:not(.single-col) { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+            .modal-img-area, .modal-img-area img { height: 320px; min-height: 0; }
+        }
+
+        @media (max-width: 650px) {
+            :root { --fs-hero-h1: 40px; --fs-section-h2: 32px; }
+            header { flex-direction: column; gap: 14px; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 16px; }
+            .product-img-wrapper { height: 460px; }
+            .collections-grid, .product-container, .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="announcement-bar">
+    GELLAÉ Atelier <span>✦</span> Mini · Midi · Long Collections
+</div>
+
+<header>
+    <a href="index.html" class="logo">GELLAÉ</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+            <a href="#collections">Collections ▾</a>
+            <div class="dropdown-menu">
+                <a href="mini.html">Mini Dresses Collection <span>15</span></a>
+                <a href="midi.html">Midi Dresses Collection <span>15</span></a>
+                <a href="long.html">Long Gown Collection <span>15</span></a>
+            </div>
+        </div>
+
+        <a href="#featured">Search</a>
+        <button type="button" class="nav-trigger" id="login-trigger">Account</button>
+
+        <a href="cart.html" class="bag-link">
+            Bag (<span id="cart-count" class="bag-badge">0</span>)
+        </a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <span class="hero-eyebrow">GELLAÉ · BUILT FOR THE SPOTLIGHT</span>
+        <h1>SILHOUETTES FOR MEMORABLE MOMENTS</h1>
+        <p>Shaped to move with grace through every gathering and milestone.</p>
+        <div class="hero-actions">
+            <a href="#collections" class="btn-primary">Explore Collections</a>
+            <a href="#featured" class="btn-secondary">Search Pieces</a>
+        </div>
+    </div>
+</section>
+
+<section id="collections" class="section-block sand-bg">
+    <div class="section-header">
+        <span class="section-label">Silhouettes for memorable moments</span>
+        <h2>The Three Collections</h2>
+        <p class="section-subtitle">Thoughtfully shaped pieces made for every celebration on your calendar.</p>
+    </div>
+
+    <div class="collections-grid">
+        <div class="collection-card">
+            <div class="collection-card-top">
+                <span class="collection-tag">Collection 01</span>
+                <span class="count-tag">15 Designs</span>
+            </div>
+            <h3>Mini Dresses Collection</h3>
+            <p>Tailored above-the-knee silhouettes designed for celebrations, gatherings, and special occasions.</p>
+            <a href="mini.html" class="card-link-btn">View Mini →</a>
+        </div>
+
+        <div class="collection-card">
+            <div class="collection-card-top">
+                <span class="collection-tag">Collection 02</span>
+                <span class="count-tag">15 Designs</span>
+            </div>
+            <h3>Midi Dresses Collection</h3>
+            <p>Balanced mid-calf cuts offering fluid drape and timeless polish from day to night.</p>
+            <a href="midi.html" class="card-link-btn">View Midi →</a>
+        </div>
+
+        <div class="collection-card">
+            <div class="collection-card-top">
+                <span class="collection-tag">Collection 03</span>
+                <span class="count-tag">15 Designs</span>
+            </div>
+            <h3>Long Gown Collection</h3>
+            <p>Full-length gowns and dresses crafted for milestones, formal celebrations, and memorable moments.</p>
+            <a href="long.html" class="card-link-btn">View Long →</a>
+        </div>
+    </div>
+</section>
+
+<section id="featured" class="section-block">
+    <div class="section-header">
+        <span class="section-label">New Arrivals · Featured Silhouettes</span>
+        <h2>New Arrivals &amp; Collection Search</h2>
+        <p class="section-subtitle">
+            Search by code or name to jump straight to that piece and open its pop-up.
+        </p>
+    </div>
+
+    <div class="search-section-wrap">
+        <div class="search-bar-wrap">
+            <input type="text" id="all-gowns-search" class="search-input" placeholder="Search code (MINI05), name, or style across all 45 pieces...">
+            <button type="button" class="go-btn" id="search-go-btn">Search</button>
+        </div>
+        <div class="search-results-dropdown" id="search-results-dropdown"></div>
+    </div>
+
+    <div class="category-pills" id="category-pills">
+        <a href="mini.html" class="category-pill">Mini</a>
+        <a href="midi.html" class="category-pill">Midi</a>
+        <a href="long.html" class="category-pill">Long</a>
+    </div>
+
+    <p class="result-meta" id="home-result-meta">New Arrivals · Featured Pieces Across Mini, Midi &amp; Long</p>
+
+    <div class="product-container" id="featured-products"></div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h2>GELLAÉ</h2>
+            <p>Designed for every occasion, featuring 15 Mini, 15 Midi, and 15 Long pieces.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Collections</h4>
+            <ul>
+                <li><a href="mini.html">Mini Dresses Collection (15)</a></li>
+                <li><a href="midi.html">Midi Dresses Collection (15)</a></li>
+                <li><a href="long.html">Long Gown Collection (15)</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#featured">Search Pieces</a></li>
+                <li><a href="cart.html">Shopping Bag &amp; Checkout</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 GELLAÉ. All Rights Reserved.</span>
+        <span>Silhouettes for memorable moments</span>
+    </div>
+</footer>
+
+<div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <button class="modal-close" id="modal-close" aria-label="Close pop-up">×</button>
+        <div class="modal-img-area"><img id="modal-img" src="" alt=""></div>
+        <div class="modal-details">
+            <span class="modal-code" id="modal-code"></span>
+            <h3 id="modal-title"></h3>
+            <p class="modal-price" id="modal-price"></p>
+            <p class="modal-desc" id="modal-desc"></p>
+            <div class="variant-block">
+                <span class="variant-label">Select Color</span>
+                <div class="variant-options" id="color-options"></div>
+            </div>
+            <div class="variant-block">
+                <span class="variant-label">Select Size</span>
+                <div class="variant-options" id="size-options"></div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="add-to-cart" id="modal-add-btn">Add to Bag</button>
+                <button type="button" class="modal-secondary-btn" id="modal-checkout-btn">Check Out</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box single-col">
+        <button class="modal-close" id="login-close" aria-label="Close account modal">×</button>
+        <span class="modal-code">Member Access</span>
+        <h3 id="login-heading">Client Sign In</h3>
+        <p class="modal-desc" id="login-subtext">Sign in to personalize your GELLAÉ session.</p>
+        <form id="login-form">
+            <div class="form-field">
+                <label for="member-name">Full Name</label>
+                <input type="text" id="member-name" placeholder="e.g., Camille Reyes" required>
+            </div>
+            <div class="form-field">
+                <label for="member-email">Email Address</label>
+                <input type="email" id="member-email" placeholder="camille@example.com" required>
+            </div>
+            <div class="form-field">
+                <label for="member-birthdate">Date of Birth</label>
+                <input type="date" id="member-birthdate">
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="add-to-cart">Save Session</button>
+                <button type="button" class="modal-secondary-btn" id="logout-btn">Sign Out</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    const CART_KEY = "gellaeCart";
+    const USER_KEY = "gellaeUser";
+    const AVAILABLE_COLORS = ["Burgundy", "Black", "Lavender", "Pink", "Blue", "White", "Mint"];
+    const AVAILABLE_SIZES = ["XS", "S", "M", "L", "XL"];
+
+    const fallbackImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='560' viewBox='0 0 400 560'%3E%3Crect width='400' height='560' fill='%23ede4da'/%3E%3Ctext x='50%25' y='47%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='22' letter-spacing='4' fill='%23581824'%3EGELLA%C3%89%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' letter-spacing='2' fill='%236e6362'%3ESILHOUETTES%3C/text%3E%3C/svg%3E";
+
+    const ALL_45_GOWNS = [
+        { id: "MINI01", category: "Mini", page: "mini.html", designTag: "Tie Corset & Ruffle", name: "Rosette Tie Corset", price: 1180, inStock: true, desc: "Boned sweetheart bodice, shoulder tie bows, and a layered ruffled skirt.", image: "dresses/MINI01 (Rosette Tie Corset).jpg" },
+        { id: "MINI02", category: "Mini", page: "mini.html", designTag: "Lace & Draped Sash", name: "Aurelia Lace Sash", price: 1240, inStock: true, desc: "Floral lace bodice paired with a draped hip sash and trailing ribbon.", image: "dresses/MINI02 (Aurelia Lace Sash).jpg" },
+        { id: "MINI03", category: "Mini", page: "mini.html", designTag: "Boned Lace Waist", name: "Marguerite Lace Corset", price: 1280, inStock: true, desc: "Thin-strap draped bodice with a sheer boned lace waist and a gathered flared skirt.", image: "dresses/MINI03 (Marguerite Lace Corset).jpg" },
+        { id: "MINI04", category: "Mini", page: "mini.html", designTag: "Ruched Cascade", name: "Carmine Rosette Cascade", price: 1290, inStock: false, desc: "Strapless lace bodice with a ruched waist, rosette detail, and ruffled cascade.", image: "dresses/MINI04 (Carmine Rosette Cascade).jpg" },
+        { id: "MINI05", category: "Mini", page: "mini.html", designTag: "Asymmetrical Layered", name: "Rosalie Fairy Drape", price: 1460, inStock: true, desc: "Halter-neck bodice with floral rosette accents, detachable sheer sleeves, and an asymmetrical layered skirt.", image: "dresses/MINI05 (Rosalie Fairy Drape).jpg" },
+        { id: "MINI06", category: "Mini", page: "mini.html", designTag: "Neck-Tie Cascade", name: "Velvetine Rosette Drape", price: 1260, inStock: true, desc: "Neck-tie rosette strap with ruched sweetheart lines and a side ruffle.", image: "dresses/MINI06 (Velvetine Rosette Drape).jpg" },
+        { id: "MINI07", category: "Mini", page: "mini.html", designTag: "Boned Pleated Skirt", name: "Valen Rose Corset", price: 1190, inStock: true, desc: "Wide-strap boned corset with a side rose accent and full pleated skirt.", image: "dresses/MINI07 (Valen Rose Corset).jpg" },
+        { id: "MINI08", category: "Mini", page: "mini.html", designTag: "Tiered & Flutter Tails", name: "Violette Bow Corset", price: 1440, inStock: true, desc: "Thin-strap textured bodice with a chest bow, ruffled trim, and a multi-tiered skirt with long fluttering tails.", image: "dresses/MINI08 (Violette Bow Corset).jpg" },
+        { id: "MINI09", category: "Mini", page: "mini.html", designTag: "Wrapped Knot Sash", name: "Noémie Knot Shift", price: 1340, inStock: true, desc: "Sleeveless mock-neck bodice with a wrapped hip sash and side knot detail.", image: "dresses/MINI09 (Noémie Knot Shift).jpg" },
+        { id: "MINI10", category: "Mini", page: "mini.html", designTag: "Waistband Shift", name: "Alabaster Tailored Shift", price: 1480, inStock: true, desc: "Sleeveless bodice with a tailored waist band and clean shift hem.", image: "dresses/MINI10 (Alabaster Tailored Shift).jpg" },
+        { id: "MINI11", category: "Mini", page: "mini.html", designTag: "Draped Basque", name: "Camille Basque Mini", price: 1360, inStock: true, desc: "Wide-strap bodice with a gently draped chest panel and a gathered drop-waist skirt.", image: "dresses/MINI11 (Camille Basque Mini).jpg" },
+        { id: "MINI12", category: "Mini", page: "mini.html", designTag: "Sculpted Sleeve", name: "Céleste Sculpted Drape", price: 1540, inStock: true, desc: "One-shoulder pleated bodice with an oversized sculptural sleeve and voluminous gathered skirt.", image: "dresses/MINI12 (Céleste Sculpted Drape).jpg" },
+        { id: "MINI13", category: "Mini", page: "mini.html", designTag: "Tiered Shimmer", name: "Bordeaux Shimmer Halter", price: 1490, inStock: true, desc: "Plunging halter bodice with a metallic collar accent, ruched waist, and tiered shimmer skirt.", image: "dresses/MINI13 (Bordeaux Shimmer Halter).jpg" },
+        { id: "MINI14", category: "Mini", page: "mini.html", designTag: "Rose Lace Skirt", name: "Céline Rose Bustier", price: 1520, inStock: true, desc: "Strapless sweetheart corset bodice lined with mini rose accents and a ruffled lace skirt.", image: "dresses/MINI14 (Céline Rose Bustier).jpg" },
+        { id: "MINI15", category: "Mini", page: "mini.html", designTag: "Side Bow & Layered Hem", name: "Noëlle Bow Shift", price: 1390, inStock: true, desc: "Sleeveless boat-neck bodice with a side bow detail and a layered hem peeking underneath.", image: "dresses/MINI15 (Noëlle Bow Shift).jpg" },
+
+        { id: "MIDI01", category: "Midi", page: "midi.html", designTag: "Ruffled Cascade", name: "Cascade Ruffle Dress", price: 1580, inStock: true, desc: "Strapless structured bodice with a gathered ruffled cascade and high-low flared hem.", image: "dresses/MIDI01 - Cascade Ruffle Dress.jpg" },
+        { id: "MIDI02", category: "Midi", page: "midi.html", designTag: "Embroidered Tulle", name: "Tulle Tier Dress", price: 1640, inStock: true, desc: "Thin-strap embroidered bodice flowing into a soft, gathered tulle skirt.", image: "dresses/MIDI02 - Tulle Tier Dress.jpg" },
+        { id: "MIDI03", category: "Midi", page: "midi.html", designTag: "Scalloped Tiers", name: "Scalloped Tier Dress", price: 1690, inStock: true, desc: "Strapless layered bodice with scalloped trimmed tiers and an airy silhouette.", image: "dresses/MIDI03 - Scalloped Tier Dress.jpg" },
+        { id: "MIDI04", category: "Midi", page: "midi.html", designTag: "One-Shoulder Drape", name: "Asymmetrical Drape Dress", price: 1520, inStock: false, desc: "One-shoulder ruched bodice with a draped hip gather and angled asymmetrical hem.", image: "dresses/MIDI04 - Asymmetrical Drape Dress.jpg" },
+        { id: "MIDI05", category: "Midi", page: "midi.html", designTag: "Sheer Lace Hem", name: "Lace Hem Dress", price: 1610, inStock: true, desc: "Strapless fitted bodice transitioning into a sheer floral lace skirt.", image: "dresses/MIDI05 - Lace Hem Dress.jpg" },
+        { id: "MIDI06", category: "Midi", page: "midi.html", designTag: "Square-Neck Gather", name: "Square-Neck Gathered Dress", price: 1550, inStock: true, desc: "Wide-strap square-neck bodice with a defined waist and full gathered skirt.", image: "dresses/MIDI06 - Square-Neck Gathered Dress.jpg" },
+        { id: "MIDI07", category: "Midi", page: "midi.html", designTag: "Sculpted Satin Seam", name: "Satin Seam Dress", price: 1590, inStock: true, desc: "Thin-strap sculpted bodice with subtle seam detailing and a smooth, flowing A-line skirt.", image: "dresses/MIDI07 - Satin Seam Dress.jpg" },
+        { id: "MIDI08", category: "Midi", page: "midi.html", designTag: "Floral Appliqué Pleat", name: "Floral Pleat Dress", price: 1680, inStock: true, desc: "Strapless floral-appliqué bodice paired with a soft, softly pleated skirt.", image: "dresses/MIDI08 - Floral Pleat Dress.jpg" },
+        { id: "MIDI09", category: "Midi", page: "midi.html", designTag: "Sweetheart Box Pleat", name: "Box-Pleat Sweetheart Dress", price: 1720, inStock: false, desc: "Strapless draped sweetheart bodice with deep box pleats through the skirt.", image: "dresses/MIDI09 - Box-Pleat Sweetheart Dress.jpg" },
+        { id: "MIDI10", category: "Midi", page: "midi.html", designTag: "Halter Rosette Drape", name: "Rosette Halter Dress", price: 1660, inStock: true, desc: "Halter-neck draped scarf collar with a shoulder rosette, ruched waist, and flowing skirt.", image: "dresses/MIDI10 - Rosette Halter Dress.jpg" },
+        { id: "MIDI11", category: "Midi", page: "midi.html", designTag: "Gathered Hip Wrap", name: "Gathered-Wrap Lace Dress", price: 1750, inStock: true, desc: "Sleeveless floral lace bodice with a gathered satin hip wrap and front slit.", image: "dresses/MIDI11 - Gathered-Wrap Lace Dress.jpg" },
+        { id: "MIDI12", category: "Midi", page: "midi.html", designTag: "Off-Shoulder Jacquard", name: "Off-Shoulder Jacquard Dress", price: 1790, inStock: false, desc: "Draped off-the-shoulder bodice with a floral-textured full skirt.", image: "dresses/MIDI12 - Off-Shoulder Jacquard Dress.jpg" },
+        { id: "MIDI13", category: "Midi", page: "midi.html", designTag: "Ruched Lace Flounce", name: "Ruched-Hip Lace Flounce Dress", price: 1630, inStock: true, desc: "Wide-strap square bodice with side ruching and a flared lace hem.", image: "dresses/MIDI13 - Ruched-Hip Lace Flounce Dress.jpg" },
+        { id: "MIDI14", category: "Midi", page: "midi.html", designTag: "Tiered Satin Hem", name: "Tiered-Hem Cowl Dress", price: 1670, inStock: true, desc: "Thin-strap straight neckline with side gathering and a layered tiered skirt.", image: "dresses/MIDI14 - Tiered-Hem Cowl Dress.jpg" },
+        { id: "MIDI15", category: "Midi", page: "midi.html", designTag: "Side-Tie Ruffle Tier", name: "Side-Tie Tiered Dress", price: 1710, inStock: true, desc: "Sweetheart ruched bodice with a side tie accent and layered ruffled skirt.", image: "dresses/MIDI15 - Side-Tie Tiered Dress.jpg" },
+
+        { id: "LONG01", name: "Floating Scarf Mermaid Gown", designTag: "Sheer Scarf Mermaid", price: 2180, inStock: true, description: "Strapless shimmer mermaid silhouette with flowing sheer shoulder scarves that trail down the sides.", image: "dresses/LONG01.jpg" },
+        { id: "LONG02", name: "Brooch-Draped Column Gown", designTag: "Draped Hip Brooch", price: 1990, inStock: true, description: "Mock-neck fitted column silhouette with a gathered hip wrap accented by a side brooch.", image: "dresses/LONG02.jpg" },
+        { id: "LONG03", name: "Asymmetric Cape Mermaid Gown", designTag: "Asymmetric Draped Cape", price: 2120, inStock: true, description: "Ruched strapless bodice with an asymmetric draped neckline cape and sheer flowing sleeves.", image: "dresses/LONG03.jpg" },
+        { id: "LONG04", name: "Petal-Cascade Corset Gown", designTag: "Floral Tulle Cascade", price: 2340, inStock: true, description: "Sheer boned corset bodice flowing into a wispy tulle skirt layered with dimensional floral clusters and a ruffled hem.", image: "dresses/LONG04.jpg" },
+        { id: "LONG05", name: "Pleated-Trim Lace Gown", designTag: "Halter Lace & Pleats", price: 2260, inStock: true, description: "High-neck halter silhouette combining delicate floral lace with pleated ruffle trim spiraling down the skirt.", image: "dresses/LONG05.jpg" },
+        { id: "LONG06", name: "Plunge Lace Slit Gown", designTag: "Plunge Lace & Slit", price: 2190, inStock: false, description: "Deep-plunge spaghetti-strap lace bodice with ruched hip draping and a high slit with scalloped lace trim.", image: "dresses/LONG06.jpg" },
+        { id: "LONG07", name: "Cascading Tier Ballgown", designTag: "Cascading Ruffle Tiers", price: 2380, inStock: true, description: "Ruched strapless bodice opening into a full skirt of layered, cascading ruffled tiers.", image: "dresses/LONG07.jpg" },
+        { id: "LONG08", name: "Bell-Sleeve Lace A-Line Gown", designTag: "Lace Bell Sleeve", price: 2310, inStock: false, description: "Strapless satin bodice with a belted waist, lace bell sleeves, and a full lace-textured skirt.", image: "dresses/LONG08.jpg" },
+        { id: "LONG09", name: "Celestial Cascade Gown", designTag: "Star-Speckled Tiers", price: 2290, inStock: true, description: "Thin-strap corset bodice with delicate hanging bell sleeves and airy, star-speckled cascading tiers.", image: "dresses/LONG09.jpg" },
+        { id: "LONG10", name: "Brooch-Gathered Chiffon Gown", designTag: "Sweetheart Chiffon Slit", price: 2140, inStock: true, description: "Sweetheart ruched bodice with a side brooch detail and a flowing chiffon skirt with a front slit and ruffled edge.", image: "dresses/LONG10.jpg" },
+        { id: "LONG11", name: "Pleated Halter Column Gown", designTag: "Pleated Halter Column", price: 2050, inStock: true, description: "Deep-plunge pleated halter bodice with hip ruching and a sleek, floor-grazing column skirt.", image: "dresses/LONG11.jpg" },
+        { id: "LONG12", name: "Knot-Waist Lace Cascade Gown", designTag: "Knot-Waist Lace", price: 2220, inStock: true, description: "Plunging tie-neck lace bodice gathered at the waist with a front knot and scalloped ruffled tiers.", image: "dresses/LONG12.jpg" },
+        { id: "LONG13", name: "Shoulder-Drape Sheath Gown", designTag: "Draped Shoulder Sheath", price: 1960, inStock: true, description: "One-shoulder silhouette with a draped shoulder sash falling cleanly down the side and a smooth column skirt.", image: "dresses/LONG13.jpg" },
+        { id: "LONG14", name: "Cutout Tiered Ruffle Gown", designTag: "Cutout & Tiered Ruffle", price: 2150, inStock: false, description: "Sweetheart bodice with front geometric cutouts flowing into layered, pleated ruffled tiers.", image: "dresses/LONG14.jpg" },
+        { id: "LONG15", name: "Cascade-Slit One-Shoulder Gown", designTag: "One-Shoulder Cascade", price: 2080, inStock: true, description: "Asymmetric draped one-shoulder bodice gathered at the hip with a cascading front ruffle and slit.", image: "dresses/LONG15.jpg" }
+    ];
+
+    const FEATURED_NEW_ARRIVALS = [
+        ALL_45_GOWNS.find(g => g.id === "MINI05"),
+        ALL_45_GOWNS.find(g => g.id === "MIDI02"),
+        ALL_45_GOWNS.find(g => g.id === "LONG09")
+    ];
+
+    const searchInput = document.getElementById("all-gowns-search");
+    const searchGoBtn = document.getElementById("search-go-btn");
+    const searchDropdown = document.getElementById("search-results-dropdown");
+
+    function getSearchMatches(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return [];
+        return ALL_45_GOWNS.filter(g =>
+            g.id.toLowerCase().includes(q) ||
+            g.name.toLowerCase().includes(q) ||
+            g.category.toLowerCase().includes(q) ||
+            g.designTag.toLowerCase().includes(q) ||
+            g.desc.toLowerCase().includes(q)
+        );
+    }
+
+    function goToSpecificGown(gown) {
+        if (!gown) return;
+        window.location.href = `${gown.page}?highlight=${encodeURIComponent(gown.id)}&autopopup=1#${encodeURIComponent(gown.id)}`;
+    }
+
+    function renderSearchDropdown() {
+        const raw = searchInput.value.trim();
+        if (!raw) {
+            searchDropdown.classList.remove("open");
+            searchDropdown.innerHTML = "";
+            return;
+        }
+
+        const matches = getSearchMatches(raw);
+        if (!matches.length) {
+            searchDropdown.innerHTML = `
+                <div class="search-match-item" style="cursor:default;">
+                    <span class="match-main">No matching piece found in Mini, Midi, or Long collections.</span>
+                </div>
+            `;
+            searchDropdown.classList.add("open");
+            return;
+        }
+
+        searchDropdown.innerHTML = matches.slice(0, 8).map(gown => `
+            <div class="search-match-item" data-id="${gown.id}">
+                <span class="match-main"><span class="match-code">${gown.id}</span> · ${gown.name} (${gown.category})</span>
+                <span class="match-dest">Jump &amp; Pop Up →</span>
+            </div>
+        `).join("");
+        searchDropdown.classList.add("open");
+
+        searchDropdown.querySelectorAll(".search-match-item[data-id]").forEach(row => {
+            row.addEventListener("click", () => {
+                const target = ALL_45_GOWNS.find(g => g.id === row.dataset.id);
+                goToSpecificGown(target);
+            });
+        });
+    }
+
+    function handleSearchSubmit() {
+        const raw = searchInput.value.trim();
+        if (!raw) {
+            showToast("Type a code or piece name (e.g., MINI05 or Rosalie)");
+            return;
+        }
+
+        const matches = getSearchMatches(raw);
+        if (!matches.length) {
+            showToast("No matching piece found across Mini, Midi, or Long");
+            return;
+        }
+
+        goToSpecificGown(matches[0]);
+    }
+
+    searchInput.addEventListener("input", renderSearchDropdown);
+    searchInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            handleSearchSubmit();
+        }
+    });
+    searchGoBtn.addEventListener("click", handleSearchSubmit);
+
+    document.addEventListener("click", e => {
+        if (!e.target.closest(".search-section-wrap")) searchDropdown.classList.remove("open");
+    });
+
+    function getCart() { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    function updateCartCount() {
+        const count = document.getElementById("cart-count");
+        if (count) count.textContent = getCart().reduce((t, i) => t + i.quantity, 0);
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toast.hideTimeout);
+        toast.hideTimeout = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function addToCart(product, color, size) {
+        const c = color || AVAILABLE_COLORS[0];
+        const s = size || "M";
+        const key = `${product.id}-${c}-${s}`;
+        const cart = getCart();
+        const existing = cart.find(i => i.variantKey === key);
+        if (existing) existing.quantity++;
+        else cart.push({ id: product.id, variantKey: key, name: product.name, color: c, size: s, price: product.price, image: product.image, quantity: 1 });
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateCartCount();
+        showToast(`✦ ${product.name} (${c}, ${s}) added to bag`);
+        return true;
+    }
+
+    let activeModalProduct = null;
+    let selectedColor = AVAILABLE_COLORS[0];
+    let selectedSize = "M";
+
+    const modal = document.getElementById("product-modal");
+    const modalImg = document.getElementById("modal-img");
+    const modalCode = document.getElementById("modal-code");
+    const modalTitle = document.getElementById("modal-title");
+    const modalPrice = document.getElementById("modal-price");
+    const modalDesc = document.getElementById("modal-desc");
+    const modalAddBtn = document.getElementById("modal-add-btn");
+    const modalCheckoutBtn = document.getElementById("modal-checkout-btn");
+    const colorOptionsContainer = document.getElementById("color-options");
+    const sizeOptionsContainer = document.getElementById("size-options");
+
+    function renderVariantChips() {
+        colorOptionsContainer.innerHTML = AVAILABLE_COLORS.map(c => `<button type="button" class="variant-chip ${c === selectedColor ? "selected" : ""}" data-color="${c}">${c}</button>`).join("");
+        sizeOptionsContainer.innerHTML = AVAILABLE_SIZES.map(s => `<button type="button" class="variant-chip ${s === selectedSize ? "selected" : ""}" data-size="${s}">${s}</button>`).join("");
+        colorOptionsContainer.querySelectorAll("[data-color]").forEach(btn => btn.addEventListener("click", () => { selectedColor = btn.dataset.color; renderVariantChips(); }));
+        sizeOptionsContainer.querySelectorAll("[data-size]").forEach(btn => btn.addEventListener("click", () => { selectedSize = btn.dataset.size; renderVariantChips(); }));
+    }
+
+    function openProductPopup(product) {
+        activeModalProduct = product;
+        selectedColor = AVAILABLE_COLORS[0];
+        selectedSize = "M";
+        renderVariantChips();
+        modalImg.onerror = function() { this.onerror = null; this.src = fallbackImg; };
+        modalImg.src = product.image;
+        modalImg.alt = product.name;
+        modalCode.textContent = `${product.id} · ${product.designTag} · New Arrival`;
+        modalTitle.textContent = product.name;
+        modalPrice.textContent = `₱${product.price.toFixed(2)}`;
+        modalDesc.textContent = product.desc;
+        modal.classList.add("open");
+    }
+
+    function closeProductPopup() { modal.classList.remove("open"); activeModalProduct = null; }
+    document.getElementById("modal-close").addEventListener("click", closeProductPopup);
+    modal.addEventListener("click", e => { if (e.target === modal) closeProductPopup(); });
+    modalAddBtn.addEventListener("click", () => activeModalProduct && addToCart(activeModalProduct, selectedColor, selectedSize));
+    modalCheckoutBtn.addEventListener("click", () => {
+        if (activeModalProduct && addToCart(activeModalProduct, selectedColor, selectedSize)) window.location.href = "cart.html";
+    });
+
+    const loginModal = document.getElementById("login-modal");
+    const loginTrigger = document.getElementById("login-trigger");
+    const loginForm = document.getElementById("login-form");
+    const memberNameInput = document.getElementById("member-name");
+    const memberEmailInput = document.getElementById("member-email");
+    const memberBirthdateInput = document.getElementById("member-birthdate");
+    const loginHeading = document.getElementById("login-heading");
+    const loginSubtext = document.getElementById("login-subtext");
+
+    function syncUserUI() {
+        const user = JSON.parse(localStorage.getItem(USER_KEY));
+        if (user && user.name) {
+            loginTrigger.textContent = `Hi, ${user.name.split(" ")[0]}`;
+            loginHeading.textContent = `Welcome, ${user.name}`;
+            loginSubtext.textContent = `Signed in as ${user.email}`;
+            memberNameInput.value = user.name;
+            memberEmailInput.value = user.email;
+            memberBirthdateInput.value = user.birthdate || "";
+        } else {
+            loginTrigger.textContent = "Account";
+            loginHeading.textContent = "Client Sign In";
+            loginSubtext.textContent = "Sign in to personalize your GELLAÉ session.";
+        }
+    }
+
+    loginTrigger.addEventListener("click", () => { syncUserUI(); loginModal.classList.add("open"); });
+    document.getElementById("login-close").addEventListener("click", () => loginModal.classList.remove("open"));
+    loginModal.addEventListener("click", e => { if (e.target === loginModal) loginModal.classList.remove("open"); });
+
+    loginForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = memberNameInput.value.trim();
+        const email = memberEmailInput.value.trim();
+        const birthdate = memberBirthdateInput.value;
+        if (!name || !email) return;
+        localStorage.setItem(USER_KEY, JSON.stringify({ name, email, birthdate }));
+        syncUserUI();
+        loginModal.classList.remove("open");
+        showToast(`✦ Welcome back, ${name}`);
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem(USER_KEY);
+        memberNameInput.value = "";
+        memberEmailInput.value = "";
+        memberBirthdateInput.value = "";
+        syncUserUI();
+        loginModal.classList.remove("open");
+        showToast("Signed out of demo session");
+    });
+
+    function renderFeaturedNewArrivals() {
+        const container = document.getElementById("featured-products");
+        container.innerHTML = FEATURED_NEW_ARRIVALS.map(product => `
+            <div class="product-card" data-id="${product.id}">
+                <div class="product-img-wrapper">
+                    <span class="product-code">${product.id}</span>
+                    <span class="product-style-tag">New Arrival</span>
+                    <img src="${product.image}" onerror="this.onerror=null;this.src='${fallbackImg}';" alt="${product.name}" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p class="product-description">${product.desc}</p>
+                    <div class="price-stock-row">
+                        <span class="product-price">₱${product.price.toFixed(2)}</span>
+                        <span class="stock-status">● In Stock</span>
+                    </div>
+                    <button class="add-to-cart" data-id="${product.id}">Check Out</button>
+                </div>
+            </div>
+        `).join("");
+
+        document.querySelectorAll(".product-card").forEach(card => {
+            card.addEventListener("click", () => {
+                const product = FEATURED_NEW_ARRIVALS.find(i => i.id === card.dataset.id);
+                if (product) openProductPopup(product);
+            });
+        });
+
+        document.querySelectorAll(".add-to-cart").forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.stopPropagation();
+                const product = FEATURED_NEW_ARRIVALS.find(i => i.id === btn.dataset.id);
+                if (product) openProductPopup(product);
+            });
+        });
+    }
+
+    syncUserUI();
+    renderFeaturedNewArrivals();
+    updateCartCount();
+</script>
+
+</body>
+</html>
