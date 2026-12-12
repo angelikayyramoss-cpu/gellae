@@ -775,15 +775,16 @@
 
 <div id="toast" class="toast"></div>
 
+<script src="gellae-core.js"></script>
 <script>
     const CART_KEY = "gellaeCart";
     const USER_KEY = "gellaeUser";
-    const AVAILABLE_COLORS = ["Burgundy", "Black", "Lavender", "Pink", "Blue", "White", "Mint"];
-    const AVAILABLE_SIZES = ["XS", "S", "M", "L", "XL"];
+    const AVAILABLE_COLORS = (window.GellaeCore && GellaeCore.COLORS) || ["Burgundy", "Black", "Lavender", "Pink", "Blue", "White", "Mint"];
+    const AVAILABLE_SIZES = (window.GellaeCore && GellaeCore.SIZES) || ["XS", "S", "M", "L", "XL"];
 
-    const fallbackImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='560' viewBox='0 0 400 560'%3E%3Crect width='400' height='560' fill='%23ede4da'/%3E%3Ctext x='50%25' y='47%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='22' letter-spacing='4' fill='%23581824'%3EGELLA%C3%89%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' letter-spacing='2' fill='%236e6362'%3ESILHOUETTES%3C/text%3E%3C/svg%3E";
+    const fallbackImg = (window.GellaeCore && GellaeCore.FALLBACK_IMG) || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='560' viewBox='0 0 400 560'%3E%3Crect width='400' height='560' fill='%23ede4da'/%3E%3Ctext x='50%25' y='47%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='22' letter-spacing='4' fill='%23581824'%3EGELLA%C3%89%3C/text%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' letter-spacing='2' fill='%236e6362'%3ESILHOUETTES%3C/text%3E%3C/svg%3E";
 
-    const ALL_45_GOWNS = [
+    const RAW_GOWNS = [
         { id: "MINI01", category: "Mini", page: "mini.html", designTag: "Tie Corset & Ruffle", name: "Rosette Tie Corset", price: 1180, inStock: true, desc: "Boned sweetheart bodice, shoulder tie bows, and a layered ruffled skirt.", image: "dresses/MINI01 (Rosette Tie Corset).jpg" },
         { id: "MINI02", category: "Mini", page: "mini.html", designTag: "Lace & Draped Sash", name: "Aurelia Lace Sash", price: 1240, inStock: true, desc: "Floral lace bodice paired with a draped hip sash and trailing ribbon.", image: "dresses/MINI02 (Aurelia Lace Sash).jpg" },
         { id: "MINI03", category: "Mini", page: "mini.html", designTag: "Boned Lace Waist", name: "Marguerite Lace Corset", price: 1280, inStock: true, desc: "Thin-strap draped bodice with a sheer boned lace waist and a gathered flared skirt.", image: "dresses/MINI03 (Marguerite Lace Corset).jpg" },
@@ -833,24 +834,36 @@
         { id: "LONG15", name: "Cascade-Slit One-Shoulder Gown", designTag: "One-Shoulder Cascade", price: 2080, inStock: true, description: "Asymmetric draped one-shoulder bodice gathered at the hip with a cascading front ruffle and slit.", image: "dresses/LONG15.jpg" }
     ];
 
-    const FEATURED_NEW_ARRIVALS = [
-        ALL_45_GOWNS.find(g => g.id === "MINI05"),
-        ALL_45_GOWNS.find(g => g.id === "MIDI02"),
-        ALL_45_GOWNS.find(g => g.id === "LONG09")
-    ];
+    const ALL_45_GOWNS = RAW_GOWNS.map(g => {
+        const inferredCat = g.category || (g.id.startsWith("MINI") ? "Mini" : g.id.startsWith("MIDI") ? "Midi" : "Long");
+        const inferredPage = g.page || (inferredCat === "Mini" ? "mini.html" : inferredCat === "Midi" ? "midi.html" : "long.html");
+        return {
+            ...g,
+            category: inferredCat,
+            page: inferredPage,
+            desc: g.desc || g.description || ""
+        };
+    });
+
+    const FEATURED_NEW_ARRIVALS = ["MINI05", "MIDI02", "LONG09"]
+        .map(id => ALL_45_GOWNS.find(g => g.id === id))
+        .filter(Boolean);
 
     const searchInput = document.getElementById("all-gowns-search");
     const searchGoBtn = document.getElementById("search-go-btn");
     const searchDropdown = document.getElementById("search-results-dropdown");
 
     function getSearchMatches(query) {
-        const q = query.trim().toLowerCase();
+        const q = String(query || "").trim().toLowerCase();
         if (!q) return [];
+        if (window.GellaeCore && typeof GellaeCore.searchCatalog === "function") {
+            return GellaeCore.searchCatalog(ALL_45_GOWNS, q);
+        }
         return ALL_45_GOWNS.filter(g =>
             g.id.toLowerCase().includes(q) ||
             g.name.toLowerCase().includes(q) ||
             g.category.toLowerCase().includes(q) ||
-            g.designTag.toLowerCase().includes(q) ||
+            (g.designTag || "").toLowerCase().includes(q) ||
             g.desc.toLowerCase().includes(q)
         );
     }
@@ -924,13 +937,25 @@
         if (!e.target.closest(".search-section-wrap")) searchDropdown.classList.remove("open");
     });
 
-    function getCart() { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    function getCart() {
+        if (window.GellaeCore && typeof GellaeCore.getCart === "function") return GellaeCore.getCart();
+        try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
+    }
+
     function updateCartCount() {
+        if (window.GellaeCore && typeof GellaeCore.updateCartCount === "function") {
+            GellaeCore.updateCartCount("#cart-count");
+            return;
+        }
         const count = document.getElementById("cart-count");
-        if (count) count.textContent = getCart().reduce((t, i) => t + i.quantity, 0);
+        if (count) count.textContent = getCart().reduce((t, i) => t + (Number(i.quantity) || 0), 0);
     }
 
     function showToast(msg) {
+        if (window.GellaeCore && typeof GellaeCore.showToast === "function") {
+            GellaeCore.showToast(msg, "#toast", 2800);
+            return;
+        }
         const toast = document.getElementById("toast");
         toast.textContent = msg;
         toast.classList.add("show");
@@ -939,6 +964,9 @@
     }
 
     function addToCart(product, color, size) {
+        if (window.GellaeCore && typeof GellaeCore.addToCart === "function") {
+            return GellaeCore.addToCart(product, color, size);
+        }
         const c = color || AVAILABLE_COLORS[0];
         const s = size || "M";
         const key = `${product.id}-${c}-${s}`;
@@ -982,9 +1010,9 @@
         modalImg.onerror = function() { this.onerror = null; this.src = fallbackImg; };
         modalImg.src = product.image;
         modalImg.alt = product.name;
-        modalCode.textContent = `${product.id} · ${product.designTag} · New Arrival`;
+        modalCode.textContent = `${product.id} · ${product.designTag || product.category} · New Arrival`;
         modalTitle.textContent = product.name;
-        modalPrice.textContent = `₱${product.price.toFixed(2)}`;
+        modalPrice.textContent = `₱${Number(product.price).toFixed(2)}`;
         modalDesc.textContent = product.desc;
         modal.classList.add("open");
     }
@@ -1007,7 +1035,10 @@
     const loginSubtext = document.getElementById("login-subtext");
 
     function syncUserUI() {
-        const user = JSON.parse(localStorage.getItem(USER_KEY));
+        let user = null;
+        if (window.GellaeCore && typeof GellaeCore.getUser === "function") user = GellaeCore.getUser();
+        else { try { user = JSON.parse(localStorage.getItem(USER_KEY)); } catch { user = null; } }
+
         if (user && user.name) {
             loginTrigger.textContent = `Hi, ${user.name.split(" ")[0]}`;
             loginHeading.textContent = `Welcome, ${user.name}`;
@@ -1032,14 +1063,17 @@
         const email = memberEmailInput.value.trim();
         const birthdate = memberBirthdateInput.value;
         if (!name || !email) return;
-        localStorage.setItem(USER_KEY, JSON.stringify({ name, email, birthdate }));
+        const payload = { name, email, birthdate };
+        if (window.GellaeCore && typeof GellaeCore.saveUser === "function") GellaeCore.saveUser(payload);
+        else localStorage.setItem(USER_KEY, JSON.stringify(payload));
         syncUserUI();
         loginModal.classList.remove("open");
         showToast(`✦ Welcome back, ${name}`);
     });
 
     document.getElementById("logout-btn").addEventListener("click", () => {
-        localStorage.removeItem(USER_KEY);
+        if (window.GellaeCore && typeof GellaeCore.clearUser === "function") GellaeCore.clearUser();
+        else localStorage.removeItem(USER_KEY);
         memberNameInput.value = "";
         memberEmailInput.value = "";
         memberBirthdateInput.value = "";
@@ -1061,7 +1095,7 @@
                     <h3>${product.name}</h3>
                     <p class="product-description">${product.desc}</p>
                     <div class="price-stock-row">
-                        <span class="product-price">₱${product.price.toFixed(2)}</span>
+                        <span class="product-price">₱${Number(product.price).toFixed(2)}</span>
                         <span class="stock-status">● In Stock</span>
                     </div>
                     <button class="add-to-cart" data-id="${product.id}">Check Out</button>
